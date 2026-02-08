@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine ❤️</title>
+
+  <style>
+    body {
+      text-align: center;
+      margin-top: 100px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji",
+                   Arial, sans-serif;
+      background-color: #ffe6eb;
+      overflow: hidden;
+      transition: background-color 0.6s;
+    }
+
+    h1 {
+      color: #e6005c;
+      padding: 0 15px;
+    }
+
+    button {
+      font-size: 22px;
+      padding: 14px 34px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      position: absolute;
+    }
+
+    /* YES heartbeat */
+    #yes {
+      background-color: #ff4d79;
+      color: white;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: heartbeat 1.2s infinite;
+      box-shadow: 0 0 15px rgba(255,77,121,0.6);
+    }
+
+    @keyframes heartbeat {
+      0%   { transform: translateX(-50%) scale(1); }
+      25%  { transform: translateX(-50%) scale(1.1); }
+      40%  { transform: translateX(-50%) scale(1); }
+      60%  { transform: translateX(-50%) scale(1.15); }
+      100% { transform: translateX(-50%) scale(1); }
+    }
+
+    /* NO button */
+    #no {
+      background-color: #cccccc;
+      color: black;
+    }
+
+    /* Final message */
+    #message {
+      display: none;
+      font-size: 26px;
+      color: #e6005c;
+      padding: 20px;
+      animation: popIn 0.6s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.6); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      font-size: 26px;
+      animation: floatUp 2s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to   { opacity: 0; transform: translateY(-180px) scale(1.8); }
+    }
+
+    /* Screen shake */
+    .shake {
+      animation: shake 0.4s;
+    }
+
+    @keyframes shake {
+      0%   { transform: translate(0); }
+      25%  { transform: translate(5px, -5px); }
+      50%  { transform: translate(-5px, 5px); }
+      75%  { transform: translate(5px, 5px); }
+      100% { transform: translate(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 id="question">Will you be my Valentine Mon Soleil Cheri ? 🌹</h1>
+
+  <button id="yes" onclick="yesClicked()">YES ❤️</button>
+  <button id="no">NO 😌</button>
+
+  <div id="message">
+    💥❤️💥<br><br>
+    <strong>Wohooooo! You make me the happiest boo.</strong><br>
+    Thank you for being my Valentine 😬✨💕🌹
+  </div>
+
+  <!-- Music (plays after YES click) -->
+  <audio id="music">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+  </audio>
+
+  <script>
+    /* NO button keeps moving */
+    setInterval(() => {
+      const no = document.getElementById("no");
+      no.style.left = Math.random() * (window.innerWidth - 120) + "px";
+      no.style.top  = Math.random() * (window.innerHeight - 120) + "px";
+    }, 900);
+
+    function yesClicked() {
+      document.getElementById("question").style.display = "none";
+      document.getElementById("yes").style.display = "none";
+      document.getElementById("no").style.display = "none";
+
+      document.getElementById("message").style.display = "block";
+
+      document.body.style.backgroundColor = "#ffd6e5";
+      document.body.classList.add("shake");
+
+      // Play music (user interaction = allowed on iOS)
+      document.getElementById("music").play();
+
+      // Infinite hearts for 5 seconds
+      const heartInterval = setInterval(createHeart, 120);
+      setTimeout(() => clearInterval(heartInterval), 5000);
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "❤️";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top  = Math.random() * window.innerHeight + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 2000);
+    }
+  </script>
+
+</body>
+</html>
